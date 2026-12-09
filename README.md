@@ -15,7 +15,7 @@ For max performance
 | Do this | You get |
 |---|---|
 | Put the app in Game Space (persists) | TGAME: 1.4 / 2.7 / 3.2 GHz, holds until 48 °C skin |
-| Benchmarks / absolute max | 2.7 / 3.5 / 4.21 GHz until 48 °C |
+| Benchmarks / absolute max | NOLIMITS: 2.7 / 3.5 / 4.21 GHz until 48 °C |
 | Keep battery >20 % | ≤5 % SoC caps to 1.1/1.1/1.3; ≤2 % caps to 1.1/1.1/1.1 + GPU 1014 |
 | Keep it cool | TGAME collapses to 0.9 GHz at 48 °C |
 
