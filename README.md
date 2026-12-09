@@ -665,7 +665,28 @@ Writing `sconfig` directly (root) reproduces it on the spot:
 4. Per-app FPS caps (`key_priv_names`, 60/120/144), per-game touch/display settings, the
    `miuibooster` boost level (1–3), and the app's own load explain the rest of the spread.
 
-## 21. Practical levers (root)
+## 21. Performance Mode 
+
+It does not touch Game Space. It shifts the global scenario:
+
+| | normal | Performance Mode |
+|---|---|---|
+| Home | sconfig 0 | sconfig 50 (PER-NORMAL) |
+| Normal app (Instagram) | sconfig 7 → 1.0/1.5/1.85 | sconfig 57 (PER-CLASS0) → 2.1/3.0/3.5 |
+| Game Space app | sconfig 18 → 1.4/2.7/3.2 | sconfig 18 → 2.1/2.8/3.5 |
+
+The policies are nearly identical tables, but with two changes: BOOST_LIMIT flips from "limit at 48 °C" to "don't limit", and thermal polling drops from 1–2 s to 10 s — so it reacts later and holds boost longer.
+
+Two practical notes:
+
+settings put system POWER_PERFORMANCE_MODE_OPEN 1 alone does nothing. The tile also writes sconfig. Toggle it via the tile (or write sconfig yourself).
+Game Space still wins for games; Performance Mode just raises the ceiling on top.
+I also found hidden scenarios above the normal range: 25 XINGTIE (Star Rail: 3.2 GHz + GPU 780), 26 HIGHFPS, 28 CAMERAMOVIES, 50 PER-NORMAL, 57 PER-CLASS0.
+
+The daemon will overwrite `sconfig` on the next foreground change, so a forced value is
+temporary unless you keep re-writing it.
+
+## 22. Practical levers (root)
 
 ```sh
 su -c 'cat /sys/class/thermal/thermal_message/sconfig'      # current scenario
@@ -674,8 +695,5 @@ su -c 'echo 0 > /sys/class/thermal/thermal_message/sconfig' # restore automatic
 su -c 'cat /data/vendor/thermal/decrypt.txt'                # decrypted active policy
 su -c 'cat /data/vendor/thermal/thermal.dump | tail -40'    # live decision log
 ```
-
-The daemon will overwrite `sconfig` on the next foreground change, so a forced value is
-temporary unless you keep re-writing it.
 
 
