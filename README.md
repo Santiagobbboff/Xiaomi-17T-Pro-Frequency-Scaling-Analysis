@@ -3,7 +3,7 @@
 **Device:** Xiaomi 17T Pro, model `2602EPTC0G`, codename `warhol_eea`
 **SoC:** MediaTek **Dimensity 9500+** (`MT6993`), Android 16 / HyperOS `OS3.0.312.0.WPSEUXM` (`BP2A.250605.031.A3`)
 **Root:** KernelSU (`su` → `u:r:ksu:s0`)
-**Access:** ADB over USB (device `SOSOTCNJU8CI5XQ4`)
+**Access:** ADB over USB 
 
 > Everything below is read from the device's own config and sysfs. No sustained thermal
 > measurements were run (per request), so the temperature→clock tables are the *configured*
