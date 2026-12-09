@@ -9,6 +9,18 @@
 > measurements were run (per request), so the temperature→clock tables are the *configured*
 > policy, not measured curves. Live numbers reflect the phone sitting at **12 % battery**.
 
+T.L.D.R:
+For max performance
+
+| Do this | You get |
+|---|---|
+| Put the app in Game Space (persists) | TGAME: 1.4 / 2.7 / 3.2 GHz, holds until 48 °C skin |
+| Benchmarks / absolute max | su -c 'echo 6 > /sys/class/thermal/thermal_message/sconfig' → 2.7 / 3.5 / 4.21 GHz until 48 °C |
+| Keep battery >20 % | ≤5 % SoC caps to 1.1/1.1/1.3; ≤2 % caps to 1.1/1.1/1.1 + GPU 1014 |
+| Keep it cool | TGAME collapses to 0.9 GHz at 48 °C |
+
+Keep reading to know why:
+
 ---
 
 ## 1. CPU topology and hardware clock ceiling
