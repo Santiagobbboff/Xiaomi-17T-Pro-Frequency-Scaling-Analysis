@@ -683,9 +683,6 @@ settings put system POWER_PERFORMANCE_MODE_OPEN 1 alone does nothing. The tile a
 Game Space still wins for games; Performance Mode just raises the ceiling on top.
 I also found hidden scenarios above the normal range: 25 XINGTIE (Star Rail: 3.2 GHz + GPU 780), 26 HIGHFPS, 28 CAMERAMOVIES, 50 PER-NORMAL, 57 PER-CLASS0.
 
-The daemon will overwrite `sconfig` on the next foreground change, so a forced value is
-temporary unless you keep re-writing it.
-
 ## 22. Practical levers (root)
 
 ```sh
@@ -695,5 +692,8 @@ su -c 'echo 0 > /sys/class/thermal/thermal_message/sconfig' # restore automatic
 su -c 'cat /data/vendor/thermal/decrypt.txt'                # decrypted active policy
 su -c 'cat /data/vendor/thermal/thermal.dump | tail -40'    # live decision log
 ```
+The daemon will overwrite `sconfig` on the next foreground change, so a forced value is
+temporary unless you keep re-writing it.
+
 
 
